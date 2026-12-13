@@ -9,10 +9,28 @@ A small Next.js 16 app: same design, copy and tracking as the app's `/reformas` 
 | Services | `/reformas/<slug>` | `/<slug>` (reforma-integral, banos, cocinas, pintura-alicatado-solados, jardines-exteriores) |
 | Thank-you (form conversion) | `/reformas/gracias` | `/gracias` |
 | Privacy | `/reformas/privacidad` | `/privacidad` |
+| Moving service (new) | — | `/mudanzas` |
+| Blog (new) | — | `/blog`, `/blog/mudanza-diciembre-barcelona` |
 
 - **Quote form**: a server action (`app/actions.ts`) that writes to the app's Neon table `renovation_leads` (so `/admin/leads` and the offline-conversion uploads keep working) and emails each request through Resend.
 - **Tracking**: cookie banner, then GA4 `G-0S36L0HQ2Z` + Google Ads `AW-18368007697` + Meta Pixel `1561501742641489` (PageView, Contact, Lead). The form's Lead also goes to Meta's Conversions API from the server (`lib/meta-capi.ts`), with the same event ID so Meta counts it once; only with consent. Conversion labels are in `lib/reformas.ts`.
-- **SEO**: canonical + Open Graph on `https://reformas.urawise.eu`, `/sitemap.xml`, `/robots.txt`, `lang="es"`.
+- **Moving form** (`/mudanzas`, `app/moving-form.tsx` → `submitMovingLead`): same table (work type "Mudanza"), same inbox, same Meta Lead; GA4 `generate_lead` with `service=mudanzas`, never the renovation Google Ads conversion.
+- **SEO**: per-page metadata via `lib/seo.ts` (title ≤ 60, description ≤ 155, canonical, Open Graph, Twitter), share images (`app/opengraph-image.tsx`, `app/mudanzas/opengraph-image.tsx`), JSON-LD (business, services, FAQ, breadcrumbs, article), `/sitemap.xml`, `/robots.txt`, `lang="es"`.
+
+## Placeholders to fill in
+
+Empty settings show a highlighted placeholder on the page and are left out of the structured data.
+
+| What | Where |
+|---|---|
+| [TELÉFONO] phone number | `REFORMAS_PHONE` in `lib/reformas.ts` (then phone links appear everywhere) |
+| [PRECIO], [HORAS] moving price per hour for 2 people, minimum hours | `MUDANZAS.pricePerHour`, `MUDANZAS.minHours` in `lib/mudanzas.ts` |
+| [DEFINIR SEGURO] what the insurance covers | `MUDANZAS.insurance` |
+| [VEHÍCULO/AUTORIZACIÓN] e.g. "con furgoneta propia", only once legal | `MUDANZAS.vehicle` (until then: no transport claim anywhere) |
+| [SOLO SI TENEMOS GESTOR DE RESIDUOS AUTORIZADO] clearance and removal | `MUDANZAS.wasteRemovalAuthorized` (hidden until true) |
+| [LINK AL AJUNTAMENT] street-space reservation page | `MUDANZAS.permitUrl` |
+| [VERIFICAR] ×6 in the December guide (holidays, Ajuntament procedure and fee, community rules, deposit rules) | `app/blog/mudanza-diciembre-barcelona/page.tsx` |
+| [HORARIO], [REDES] opening hours; Facebook, Instagram, Google Business Profile links | `BUSINESS.openingHours`, `BUSINESS.sameAs` in `lib/reformas.ts` |
 
 ## Environment variables (Vercel → Settings → Environment Variables)
 
