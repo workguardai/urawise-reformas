@@ -17,7 +17,7 @@ export function FormConversion() {
   const consent = useConsent()
   useEffect(() => {
     if (consent !== 'all') return
-    let lead: { id: string; email: string; phone: string } | null = null
+    let lead: { id: string; email: string; phone: string; service?: 'mudanzas' } | null = null
     try { lead = JSON.parse(sessionStorage.getItem(LEAD_HANDOFF_KEY) ?? 'null') } catch {}
     if (!lead?.id) return
     const handoff = lead
@@ -30,8 +30,13 @@ export function FormConversion() {
       if (!gtag) return
       const phone = toE164(handoff.phone)
       gtag('set', 'user_data', { ...(handoff.email ? { email: handoff.email } : {}), ...(phone ? { phone_number: phone } : {}) })
-      gtag('event', 'generate_lead', { method: 'form', page: 'reformas' })
-      if (REFORMAS_ADS_CONVERSIONS.form) gtag('event', 'conversion', { send_to: REFORMAS_ADS_CONVERSIONS.form, transaction_id: handoff.id })
+      if (handoff.service === 'mudanzas') {
+        // Moving requests: GA4 only. The Google Ads action "Formulario reformas" counts renovation requests.
+        gtag('event', 'generate_lead', { method: 'form', page: 'mudanzas', service: 'mudanzas' })
+      } else {
+        gtag('event', 'generate_lead', { method: 'form', page: 'reformas' })
+        if (REFORMAS_ADS_CONVERSIONS.form) gtag('event', 'conversion', { send_to: REFORMAS_ADS_CONVERSIONS.form, transaction_id: handoff.id })
+      }
       try { sessionStorage.removeItem(LEAD_HANDOFF_KEY) } catch {}
     }, 200)
     return () => window.clearInterval(timer)

@@ -12,7 +12,7 @@ const CLICK_KEY = 'reformas-click'
 type Click = { gclid: string; gbraid: string; wbraid: string; fbclid: string; source: string }
 
 /** Google's and Meta's click IDs from the ad visit, kept for this tab while the visitor looks around. */
-function readClick(): Click {
+export function readClick(): Click {
   const params = new URLSearchParams(window.location.search)
   let stored: Partial<Click> = {}
   try { stored = JSON.parse(sessionStorage.getItem(CLICK_KEY) ?? '{}') } catch {}

@@ -21,7 +21,7 @@ export default function PrivacidadPage() {
     <TopBand formHref="/#presupuesto" compact />
     <main id="contenido" className="legal-wrap"><article className="legal-body">
       <h1>Política de privacidad</h1>
-      <p>Esta política explica cómo tratamos tus datos personales cuando nos contactas para pedir un presupuesto o nos encargas una reforma.</p>
+      <p>Esta política explica cómo tratamos tus datos personales cuando nos contactas para pedir un presupuesto o nos encargas una reforma o una mudanza.</p>
 
       <h2>1. Responsable del tratamiento</h2>
       <p>{REFORMAS_COMPANY.owner ? <>{REFORMAS_COMPANY.name}, nombre comercial de {REFORMAS_COMPANY.owner}</> : REFORMAS_COMPANY.name}, empresario individual con NIF portugués <Fill value={REFORMAS_COMPANY.taxId} missing="NIF" />{REFORMAS_COMPANY.address ? <> y domicilio en {REFORMAS_COMPANY.address}</> : null}. Contacto: {email}.</p>
@@ -30,6 +30,7 @@ export default function PrivacidadPage() {
       <ul>
         <li>Los datos que nos envías al contactarnos: nombre, teléfono, email y el contenido de tus mensajes (por ejemplo, la descripción de la reforma y las fotos que nos mandes).</li>
         <li>Si usas el formulario de presupuesto: nombre, teléfono, email (opcional), zona o código postal, tipo de trabajo y la descripción que escribas.</li>
+        <li>Si pides presupuesto de mudanza: nombre, teléfono o WhatsApp, zonas de origen y destino, plantas y ascensor, tamaño aproximado, fecha prevista, extras y lo que nos cuentes.</li>
         <li>Si llegas desde un anuncio de Google y aceptas las cookies de publicidad: el identificador del clic en el anuncio, para saber qué anuncios traen clientes (ver apartado 3).</li>
         <li>La dirección de la vivienda, para la visita y la obra.</li>
         <li>Si aceptas el presupuesto, los datos necesarios para el contrato y la facturación.</li>

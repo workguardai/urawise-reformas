@@ -1,6 +1,7 @@
 'use client'
 
 import { trackMeta } from '@/components/consent'
+import { MOVING_WHATSAPP_TEXT } from '@/lib/mudanzas'
 import { APP_URL, REFORMAS_ADS_CONVERSIONS, REFORMAS_EMAIL, REFORMAS_EMAIL_SUBJECT, REFORMAS_PHONE, REFORMAS_WHATSAPP, REFORMAS_WHATSAPP_TEXT } from '@/lib/reformas'
 
 type Gtag = (...args: unknown[]) => void
@@ -55,3 +56,16 @@ export function AppLink({ audience, children }: { audience: 'homeowners' | 'cont
   const onClick = () => (window as unknown as { gtag?: Gtag }).gtag?.('event', 'app_link', { audience, page: 'reformas' })
   return <a className="reformas-more" href={`${APP_URL}/?src=reformas#${audience}`} onClick={onClick}>{children}</a>
 }
+
+/** On /mudanzas: WhatsApp with a moving message, and the phone ([TELÉFONO] until REFORMAS_PHONE is filled in). */
+export function MovingContactButtons() {
+  const whatsapp = REFORMAS_WHATSAPP ? `https://wa.me/${REFORMAS_WHATSAPP}?text=${encodeURIComponent(MOVING_WHATSAPP_TEXT)}` : null
+  return <div className="reformas-actions">
+    {whatsapp && <a className="reformas-button is-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp', 'mudanzas')}><WhatsAppIcon />WhatsApp</a>}
+    {phoneHref
+      ? <a className="reformas-button is-phone" href={phoneHref} onClick={() => track('phone', 'mudanzas')}><PhoneIcon />Llamar: {phoneLabel}</a>
+      : <span className="reformas-button is-phone is-placeholder" aria-disabled="true"><PhoneIcon />Llamar: <mark className="todo">[TELÉFONO]</mark></span>}
+  </div>
+}
+
+const PhoneIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M6.6 3.5h3l1.5 4.2-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" /></svg>
