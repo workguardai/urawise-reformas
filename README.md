@@ -19,11 +19,10 @@ A small Next.js 16 app: same design, copy and tracking as the app's `/reformas` 
 
 ## Placeholders to fill in
 
-Empty settings show a highlighted placeholder on the page and are left out of the structured data.
+Empty settings show a highlighted placeholder on the page and are left out of the structured data. (Phone: filled in, +34 611 314 844, `REFORMAS_PHONE` in `lib/reformas.ts`.)
 
 | What | Where |
 |---|---|
-| [TELÉFONO] phone number | `REFORMAS_PHONE` in `lib/reformas.ts` (then phone links appear everywhere) |
 | [PRECIO], [HORAS] moving price per hour for 2 people, minimum hours | `MUDANZAS.pricePerHour`, `MUDANZAS.minHours` in `lib/mudanzas.ts` |
 | [DEFINIR SEGURO] what the insurance covers | `MUDANZAS.insurance` |
 | [VEHÍCULO/AUTORIZACIÓN] e.g. "con furgoneta propia", only once legal | `MUDANZAS.vehicle` (until then: no transport claim anywhere) |

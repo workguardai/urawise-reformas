@@ -7,7 +7,7 @@ export const REFORMAS_WHATSAPP = '351924673825'
 export const REFORMAS_EMAIL = 'besasonos@gmail.com'
 /** Phone number in international format without "+" or spaces, e.g. "34600000000". Empty: no phone links on the renovation
  * pages, and a visible [TELÉFONO] placeholder on /mudanzas. */
-export const REFORMAS_PHONE: string = ''
+export const REFORMAS_PHONE: string = '34611314844'
 
 /** Project photos, resized for the web, in /public/obras/ (originals: 3024×4032 phone photos). */
 export type ProjectPhoto = { src: string; alt: string; tag: string; summary: string }
