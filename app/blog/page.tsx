@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import { Arrow, Breadcrumbs, SiteFooter, TopBand } from '@/app/parts'
-import { SITE_URL } from '@/lib/reformas'
+import { pageMetadata } from '@/lib/seo'
 import { ARTICLES } from '@/lib/blog'
 
-export const metadata: Metadata = {
-  title: { absolute: 'Blog de reformas y mudanzas en Barcelona | Urawise' },
+export const metadata: Metadata = pageMetadata({
+  title: 'Blog de reformas y mudanzas en Barcelona | Urawise',
   description: 'Guías prácticas para reformas y mudanzas en Barcelona: planificación, permisos, embalaje y cómo dejar el piso listo.',
-  alternates: { canonical: `${SITE_URL}/blog` },
-  openGraph: { title: 'Blog de Urawise Reformas', url: `${SITE_URL}/blog`, locale: 'es_ES', type: 'website' },
-}
+  path: '/blog', shareTitle: 'Blog de Urawise Reformas',
+})
 
 export default function BlogPage() {
   return <>

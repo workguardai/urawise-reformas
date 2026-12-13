@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 import { CookieSettingsLink } from '@/components/consent'
-import { REFORMAS_COMPANY, REFORMAS_EMAIL, SITE_URL } from '@/lib/reformas'
+import { REFORMAS_COMPANY, REFORMAS_EMAIL } from '@/lib/reformas'
+import { pageMetadata } from '@/lib/seo'
 import { SiteFooter, TopBand } from '@/app/parts'
 
 // Privacy policy for the renovation business behind reformas.urawise.eu (Spanish, separate from the platform's policy).
 
-export const metadata: Metadata = {
-  title: 'Política de privacidad | Reformas en Barcelona',
-  description: 'Cómo tratamos tus datos cuando nos pides un presupuesto de reforma.',
-  alternates: { canonical: `${SITE_URL}/privacidad` },
-  robots: { index: false },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Política de privacidad | Urawise Reformas',
+  description: 'Cómo tratamos tus datos cuando nos pides un presupuesto de reforma o de mudanza, y qué cookies usamos.',
+  path: '/privacidad', noindex: true,
+})
 
 /** A company detail, highlighted while it hasn't been filled in yet. */
 const Fill = ({ value, missing }: { value: string; missing: string }) => value ? <>{value}</> : <mark className="legal-todo">[Pendiente: {missing}]</mark>

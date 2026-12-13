@@ -3,21 +3,18 @@ import { MovingContactButtons } from '@/app/contact-buttons'
 import { MovingForm } from '@/app/moving-form'
 import { Arrow, Check, Hero, Highlight, Kicker, SiteFooter, TopBand } from '@/app/parts'
 import { Tabs } from '@/app/tabs'
-import { SITE_URL } from '@/lib/reformas'
-import { BARCELONA_DISTRICTS, MOVING_FAQ, MOVING_PRICE, MOVING_REASONS, MOVING_SERVICES, MOVING_STEPS, MUDANZAS, NEARBY_TOWNS, type Part } from '@/lib/mudanzas'
+import { pageMetadata, serviceJsonLd } from '@/lib/seo'
+import { JsonLd } from '@/app/json-ld'
+import { BARCELONA_DISTRICTS, hasTodo, MOVING_FAQ, MOVING_PRICE, MOVING_REASONS, MOVING_SERVICES, MOVING_STEPS, MUDANZAS, NEARBY_TOWNS, partsText, type Part } from '@/lib/mudanzas'
 
 // The moving service: labour-based (packing, carrying, dismantling and assembling furniture, stairs without a lift),
 // plus painting and repairs. No transport claim until MUDANZAS.vehicle is filled in.
 
-const title = 'Mudanzas en Barcelona | Embalaje y montaje | Urawise'
-const description = 'Mudanzas en Barcelona: embalaje, carga, desmontaje y montaje de muebles, también sin ascensor, y pintura del piso. Presupuesto cerrado por escrito.'
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: `${SITE_URL}/mudanzas` },
-  openGraph: { title: 'Mudanzas en Barcelona sin complicaciones', description, url: `${SITE_URL}/mudanzas`, locale: 'es_ES', type: 'website' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Mudanzas en Barcelona | Embalaje y montaje | Urawise',
+  description: 'Mudanzas en Barcelona: embalaje, carga, desmontaje y montaje de muebles, también sin ascensor, y pintura del piso. Presupuesto cerrado por escrito.',
+  path: '/mudanzas', shareTitle: 'Mudanzas en Barcelona sin complicaciones', image: '/mudanzas/opengraph-image',
+})
 
 /** An answer or sentence with links and highlighted placeholders. */
 export function Parts({ parts }: { parts: Part[] }) {
@@ -106,5 +103,11 @@ export default function MudanzasPage() {
       </section>
     </main>
     <SiteFooter />
+    <JsonLd data={serviceJsonLd({ name: 'Mudanzas en Barcelona', serviceType: 'Mudanzas', path: '/mudanzas',
+      description: 'Embalaje y desembalaje, carga y descarga también sin ascensor, desmontaje y montaje de muebles, y pintura o pequeñas reparaciones del piso. Presupuesto cerrado por escrito.' })} />
+    {/* Only answers without open placeholders; the rest join once filled in. */}
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: MOVING_FAQ.filter(faq => !hasTodo(faq.answer)).map(faq => ({
+      '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: partsText(faq.answer) },
+    })) }} />
   </>
 }

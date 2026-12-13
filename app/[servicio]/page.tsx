@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { findService, REFORMAS_SERVICES, servicePhotos } from '@/lib/reformas-services'
-import { SITE_URL } from '@/lib/reformas'
+import { pageMetadata, serviceJsonLd } from '@/lib/seo'
+import { JsonLd } from '@/app/json-ld'
 import { AppSection, Check, Hero, Highlight, Kicker, MovingTeaser, ProcessSection, ProjectsSection, QuoteSection, ServiceCards, SiteFooter, TopBand } from '@/app/parts'
 
 // One page per renovation service (e.g. /banos), in Spanish, for Google Ads sitelinks and search.
@@ -12,8 +13,7 @@ export const generateStaticParams = () => REFORMAS_SERVICES.map(service => ({ se
 export async function generateMetadata({ params }: { params: Promise<{ servicio: string }> }): Promise<Metadata> {
   const service = findService((await params).servicio)
   if (!service) return {}
-  const url = `${SITE_URL}/${service.slug}`
-  return { title: service.metaTitle, description: service.metaDescription, alternates: { canonical: url }, openGraph: { title: service.h1, description: service.metaDescription, url, locale: 'es_ES', type: 'website', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'UraWise' }] } }
+  return pageMetadata({ title: service.metaTitle, description: service.metaDescription, path: `/${service.slug}`, shareTitle: service.h1 })
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ servicio: string }> }) {
@@ -48,5 +48,6 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
       <AppSection />
     </main>
     <SiteFooter />
+    <JsonLd data={serviceJsonLd({ name: service.h1, description: service.metaDescription, path: `/${service.slug}`, serviceType: service.card.title })} />
   </>
 }

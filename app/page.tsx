@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { APP_URL, REFORMAS_PHOTOS, SITE_URL } from '@/lib/reformas'
+import { APP_URL, REFORMAS_PHOTOS } from '@/lib/reformas'
+import { pageMetadata } from '@/lib/seo'
 import { REFORMAS_SERVICES } from '@/lib/reformas-services'
 import { ContactButtons } from '@/app/contact-buttons'
 import { AppSection, Hero, Highlight, Kicker, MovingTeaser, PhoneMockup, ProcessSection, ProjectsSection, QuoteSection, ServiceCards, SiteFooter, TopBand } from '@/app/parts'
@@ -8,12 +9,11 @@ import { AppSection, Hero, Highlight, Kicker, MovingTeaser, PhoneMockup, Process
 // separate from the platform's pages: no app navigation or sign-in. "Sobre Urawise" says openly that Urawise also makes the app.
 // Each service has its own page (/<slug>), used as Google Ads sitelinks.
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Reformas en Barcelona | Urawise',
   description: 'Reformas de pisos, villas y jardines en Barcelona y alrededores. Visita y presupuesto gratis y sin compromiso.',
-  alternates: { canonical: `${SITE_URL}/` },
-  openGraph: { title: 'Reformas en Barcelona', description: 'Pisos, villas y jardines, con presupuesto claro antes de empezar.', url: `${SITE_URL}/`, locale: 'es_ES', type: 'website' },
-}
+  path: '/', shareTitle: 'Reformas en Barcelona',
+})
 
 export default function ReformasPage() {
   return <>

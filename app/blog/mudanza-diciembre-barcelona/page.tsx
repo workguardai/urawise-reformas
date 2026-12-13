@@ -5,6 +5,7 @@ import { JsonLd } from '@/app/json-ld'
 import { SITE_URL, BUSINESS } from '@/lib/reformas'
 import { findArticle } from '@/lib/blog'
 import { MUDANZAS } from '@/lib/mudanzas'
+import { pageMetadata } from '@/lib/seo'
 
 // Guide: planning a December move in Barcelona. General, checkable advice; anything local or legal is marked
 // [VERIFICAR] for us to confirm before publishing. No statistics.
@@ -12,12 +13,10 @@ import { MUDANZAS } from '@/lib/mudanzas'
 const article = findArticle('mudanza-diciembre-barcelona')!
 const url = `${SITE_URL}/blog/${article.slug}`
 
-export const metadata: Metadata = {
-  title: { absolute: article.metaTitle },
-  description: article.description,
-  alternates: { canonical: url },
-  openGraph: { title: article.title, description: article.description, url, locale: 'es_ES', type: 'article', publishedTime: article.published, modifiedTime: article.modified },
-}
+export const metadata: Metadata = pageMetadata({
+  title: article.metaTitle, description: article.description, path: `/blog/${article.slug}`, shareTitle: article.title,
+  article: { published: article.published, modified: article.modified },
+})
 
 /** Something to confirm before publishing (local rules, dates, legal points). */
 const Verify = () => <mark className="todo">[VERIFICAR]</mark>
