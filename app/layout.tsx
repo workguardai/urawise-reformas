@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { Archivo, Figtree } from 'next/font/google'
 import { Analytics, ConsentBanner, MetaPixel } from '@/components/consent'
 import { SITE_URL } from '@/lib/reformas'
 import './globals.css'
@@ -12,12 +13,16 @@ export const metadata: Metadata = {
   openGraph: { siteName: 'UraWise', type: 'website', locale: 'es_ES' },
 }
 
-export const viewport: Viewport = { themeColor: '#0a1628', colorScheme: 'light', viewportFit: 'cover' }
+export const viewport: Viewport = { themeColor: '#2B3990', colorScheme: 'light', viewportFit: 'cover' }
+
+// Self-hosted by Next.js and preloaded: headlines in Archivo with its width axis (expanded, 125), text in Figtree.
+const display = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-display', display: 'swap' })
+const body = Figtree({ subsets: ['latin', 'latin-ext'], variable: '--font-body', display: 'swap' })
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
-      <body>{children}<ConsentBanner /><Analytics /><MetaPixel /></body>
+    <html lang="es" className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
+      <body><a className="skip-link" href="#contenido">Saltar al contenido</a>{children}<ConsentBanner /><Analytics /><MetaPixel /></body>
     </html>
   )
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { CookieSettingsLink } from '@/components/consent'
 import { REFORMAS_COMPANY, REFORMAS_EMAIL, SITE_URL } from '@/lib/reformas'
-import { ReformasHeader } from '@/app/parts'
+import { SiteFooter, TopBand } from '@/app/parts'
 
 // Privacy policy for the renovation business behind reformas.urawise.eu (Spanish, separate from the platform's policy).
 
@@ -17,9 +17,9 @@ const Fill = ({ value, missing }: { value: string; missing: string }) => value ?
 
 export default function PrivacidadPage() {
   const email = REFORMAS_EMAIL ? <a href={`mailto:${REFORMAS_EMAIL}`}>{REFORMAS_EMAIL}</a> : <Fill value="" missing="email de contacto" />
-  return <main className="reformas-page" lang="es">
-    <ReformasHeader formHref="/#presupuesto" />
-    <article className="legal-body reformas-legal-body">
+  return <>
+    <TopBand formHref="/#presupuesto" compact />
+    <main id="contenido" className="legal-wrap"><article className="legal-body">
       <h1>Política de privacidad</h1>
       <p>Esta política explica cómo tratamos tus datos personales cuando nos contactas para pedir un presupuesto o nos encargas una reforma.</p>
 
@@ -63,9 +63,7 @@ export default function PrivacidadPage() {
 
       <h2 id="cookies">7. Cookies</h2>
       <p>Usamos cookies necesarias para que la web funcione y para recordar tu elección sobre cookies. Solo si las aceptas, usamos también cookies de analítica y publicidad (Google Analytics, Google Ads y Meta Pixel, que usa la cookie _fbp) para saber qué páginas y anuncios funcionan. Si eliges «Solo necesarias», ninguno de estos servicios se carga. Puedes cambiar tu elección cuando quieras: <CookieSettingsLink label="Configuración de cookies" />.</p>
-    </article>
-    <footer className="reformas-footer">
-      <p className="reformas-legal"><a href="/">← Volver a Reformas en Barcelona</a></p>
-    </footer>
-  </main>
+    </article></main>
+    <SiteFooter />
+  </>
 }

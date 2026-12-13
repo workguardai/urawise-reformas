@@ -18,6 +18,8 @@ export type ReformasService = {
   workType: (typeof WORK_TYPES)[number] | ''
   /** Indexes into REFORMAS_PHOTOS that fit this service. */
   photos: number[]
+  /** The photo on this service's card, so no two cards share one (default: the first of photos). */
+  cardPhoto?: number
 }
 
 export const REFORMAS_SERVICES: ReformasService[] = [
@@ -32,6 +34,7 @@ export const REFORMAS_SERVICES: ReformasService[] = [
     includes: ['Cambios de distribución', 'Fontanería y electricidad', 'Cocina y baños', 'Suelos, alicatado y pintura', 'Acabados'],
     workType: 'Reforma integral',
     photos: [0, 4],
+    cardPhoto: 4,
   },
   {
     slug: 'banos',
@@ -68,6 +71,7 @@ export const REFORMAS_SERVICES: ReformasService[] = [
     includes: ['Pintura interior y exterior', 'Preparación de paredes y techos', 'Alicatado de baños, cocinas y terrazas', 'Colocación de suelos y baldosas'],
     workType: '',
     photos: [4, 1],
+    cardPhoto: 1,
   },
   {
     slug: 'jardines-exteriores',
@@ -85,3 +89,5 @@ export const REFORMAS_SERVICES: ReformasService[] = [
 
 export const findService = (slug: string) => REFORMAS_SERVICES.find(service => service.slug === slug)
 export const servicePhotos = (service: ReformasService) => service.photos.map(index => REFORMAS_PHOTOS[index]).filter(Boolean)
+
+export const cardPhoto = (service: ReformasService) => REFORMAS_PHOTOS[service.cardPhoto ?? service.photos[0]] as (typeof REFORMAS_PHOTOS)[number] | undefined

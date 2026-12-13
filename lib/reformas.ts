@@ -5,14 +5,19 @@
 export const REFORMAS_WHATSAPP = '351924673825'
 /** Address for quote requests by email. */
 export const REFORMAS_EMAIL = 'besasonos@gmail.com'
+/** Phone number in international format without "+" or spaces, e.g. "34600000000". Empty: no phone links on the renovation
+ * pages, and a visible [TELÉFONO] placeholder on /mudanzas. */
+export const REFORMAS_PHONE: string = ''
 
 /** Project photos, resized for the web, in /public/obras/ (originals: 3024×4032 phone photos). */
-export const REFORMAS_PHOTOS: { src: string; alt: string }[] = [
-  { src: '/obras/cocina-acabados.jpg', alt: 'Cocina en fase de acabados' },
-  { src: '/obras/porche-mosaico.jpg', alt: 'Porche y escalón alicatados con mosaico' },
-  { src: '/obras/camino-piedra.jpg', alt: 'Camino de piedra natural en un jardín' },
-  { src: '/obras/escalones-adoquin.jpg', alt: 'Escalones de entrada con adoquines' },
-  { src: '/obras/habitacion-pintura.jpg', alt: 'Habitación preparada para pintar' },
+export type ProjectPhoto = { src: string; alt: string; tag: string; summary: string }
+/** All 1050 × 1400 (3:4). "summary" only describes what the photo shows. */
+export const REFORMAS_PHOTOS: ProjectPhoto[] = [
+  { src: '/obras/cocina-acabados.jpg', alt: 'Cocina en fase de acabados', tag: 'Cocina', summary: 'Muebles montados y frente alicatado, antes de los últimos remates.' },
+  { src: '/obras/porche-mosaico.jpg', alt: 'Porche y escalón alicatados con mosaico', tag: 'Alicatado', summary: 'Suelo y escalón del porche revestidos con mosaico.' },
+  { src: '/obras/camino-piedra.jpg', alt: 'Camino de piedra natural en un jardín', tag: 'Jardín', summary: 'Camino de losas de piedra natural junto a la casa.' },
+  { src: '/obras/escalones-adoquin.jpg', alt: 'Escalones de entrada con adoquines', tag: 'Pavimentación', summary: 'Escalones de entrada en adoquín, durante la colocación.' },
+  { src: '/obras/habitacion-pintura.jpg', alt: 'Habitación preparada para pintar', tag: 'Pintura', summary: 'Paredes preparadas y suelo protegido antes de pintar.' },
 ]
 /** Close-ups of materials from the same projects, used as tiles in the hero mosaic (decorative). */
 export const REFORMAS_DETAILS = {
@@ -60,3 +65,13 @@ export const APP_URL = 'https://www.urawise.eu'
 export const META_PIXEL_ID = '1561501742641489'
 /** The visitor's cookie choice ("all" or "necessary"). "_v2" since Meta was added: an earlier "Accept" only covered Google. */
 export const CONSENT_COOKIE = 'urawise_consent_v2'
+
+/** The business as shown in structured data (JSON-LD). Empty values are left out until filled in. */
+export const BUSINESS = {
+  name: 'Urawise Reformas',
+  /** Opening hours in schema.org form, e.g. ['Mo-Fr 08:00-18:00']. [HORARIO] */
+  openingHours: [] as string[],
+  /** Profile links: Facebook, Instagram, Google Business Profile. [REDES] */
+  sameAs: [] as string[],
+  areaServed: ['Barcelona', 'Barcelonès', 'Baix Llobregat', 'Vallès Occidental', 'Vallès Oriental', 'Maresme'],
+}
